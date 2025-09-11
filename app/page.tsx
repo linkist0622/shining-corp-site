@@ -1,103 +1,109 @@
-import Image from "next/image";
+import Reveal from "@/components/Reveal";
+import BusinessTabs from "@/components/BusinessTabs";
+import { Mail } from "lucide-react";
 
-export default function Home() {
+function Container({ children }: { children: React.ReactNode }) {
+  return <div className="max-w-[1200px] mx-auto px-4">{children}</div>;
+}
+
+export default function Page() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <main className="stainless">
+      {/* HERO */}
+      <section className="relative">
+        <Container>
+          <div className="pt-28 pb-20 text-center">
+            <Reveal>
+              <h1 className="text-3xl md:text-5xl font-extrabold leading-tight">
+                未来に光を。<br />遊び・癒し・学びをつなぐ SHINING
+              </h1>
+              <p className="text-gray-300 mt-5 max-w-2xl mx-auto">
+                持続可能な日本社会に向けた3つの柱による複合型ソリューション
+              </p>
+              <div className="flex gap-3 mt-8 justify-center">
+                <a href="#business" className="px-5 py-3 rounded-md bg-emerald-400 text-black font-semibold">事業を見る</a>
+                <a href="#contact" className="px-5 py-3 rounded-md border border-white/20 bg-white/5">お問い合わせ</a>
+              </div>
+            </Reveal>
+          </div>
+        </Container>
+      </section>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+      {/* VISION */}
+      <section id="vision" className="py-16 md:py-24">
+        <Container>
+          <Reveal>
+            <h2 className="text-2xl md:text-3xl font-bold text-center mb-6">SHININGについて</h2>
+            <p className="text-center text-gray-300 max-w-2xl mx-auto">
+              「遊び・癒し・学びで持続可能な社会を創る」<br />
+              ゲーミング・ホテル・福祉の交差から新たな価値を創出。
+            </p>
+          </Reveal>
+        </Container>
+      </section>
+
+      {/* BUSINESS */}
+      <section id="business" className="py-16 md:py-24">
+        <Container>
+          <Reveal>
+            <h2 className="text-2xl md:text-3xl font-bold text-center mb-6">事業紹介</h2>
+            <p className="text-center text-gray-400 mb-10">必要十分の3つのセクターにフォーカス</p>
+          </Reveal>
+          <BusinessTabs />
+        </Container>
+      </section>
+
+      {/* CROSS STRATEGY */}
+      <section id="strategy" className="py-16 md:py-24">
+        <Container>
+          <Reveal>
+            <h2 className="text-2xl md:text-3xl font-bold text-center mb-10">SHININGの取り組み</h2>
+          </Reveal>
+          <div className="grid md:grid-cols-3 gap-6">
+            <Reveal><div className="glass rounded-xl p-6"><h3 className="font-semibold mb-2">データから生まれる企画力</h3><p className="text-gray-300 text-sm">ゲーミング事業</p></div></Reveal>
+            <Reveal delay={0.05}><div className="glass rounded-xl p-6"><h3 className="font-semibold mb-2">感性で磨かれる体験</h3><p className="text-gray-300 text-sm">ホテル事業</p></div></Reveal>
+            <Reveal delay={0.1}><div className="glass rounded-xl p-6"><h3 className="font-semibold mb-2">検証と改善の社会提案</h3><p className="text-gray-300 text-sm">福祉事業</p></div></Reveal>
+          </div>
+          <p className="text-center text-gray-300 mt-8">三位一体で“持続可能な社会モデル”を創出</p>
+        </Container>
+      </section>
+
+      {/* NEWS */}
+      <section id="news" className="py-16 md:py-24">
+        <Container>
+          <Reveal><h2 className="text-2xl md:text-3xl font-bold text-center mb-10">お知らせ・活動報告</h2></Reveal>
+          <div className="grid md:grid-cols-2 gap-6">
+            {["新施設の進捗情報", "イベント・展示会の案内", "メディア掲載・取材実績", "採用・パートナー募集"].map((item, i) => (
+              <Reveal key={i} delay={i * 0.05}>
+                <div className="glass rounded-xl p-6">
+                  <h3 className="font-semibold">{item}</h3>
+                  <p className="text-gray-400 text-sm mt-2">近日公開予定</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* CONTACT */}
+      <section id="contact" className="py-16 md:py-24">
+        <Container>
+          <Reveal>
+            <div className="glass rounded-2xl p-8 text-center">
+              <h2 className="text-2xl md:text-3xl font-bold">お問い合わせ</h2>
+              <p className="text-gray-400 mt-2">事業連携・採用・取材・投資家の皆様はメールでご連絡ください。</p>
+              <a href="mailto:info@shiningresort.com" className="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-emerald-400 text-black font-semibold mt-6">
+                <Mail className="w-5 h-5" /> メールを送る
+              </a>
+            </div>
+          </Reveal>
+        </Container>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="py-10 text-sm text-gray-500 text-center">
+        <Container>© {new Date().getFullYear()} SHINING Inc. | 利用規約 | プライバシーポリシー</Container>
       </footer>
-    </div>
+    </main>
   );
 }
